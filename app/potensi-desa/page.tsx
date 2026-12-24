@@ -15,7 +15,6 @@ export default function PotensiDesaPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        breadcrumb="Potensi Desa"
         badge="Ekonomi & Komoditas"
         title="Potensi Unggulan Desa Purwodadi"
         description="Sumber daya alam produktif, pelaku usaha kreatif, serta inovasi lokal yang menjadi penggerak utama perekonomian masyarakat."

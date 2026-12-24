@@ -1,12 +1,10 @@
 interface PageHeaderProps {
-  breadcrumb?: string; // Optional now, kept for backward compatibility
   badge: string;
   title: string;
   description: string;
 }
 
 export function PageHeader({
-  breadcrumb,
   badge,
   title,
   description,

@@ -36,7 +36,6 @@ export default function KontakPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        breadcrumb="Kontak"
         badge="Hubungi Kami"
         title="Informasi Kontak Kantor Desa"
         description="Alamat lengkap, jam pelayanan, dan kanal komunikasi resmi untuk menghubungi Pemerintah Desa Purwodadi."

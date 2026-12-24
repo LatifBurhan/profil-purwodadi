@@ -15,7 +15,6 @@ export default function WisataPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        breadcrumb="Wisata"
         badge="Destinasi & Rekreasi"
         title="Wisata Alam & Ruang Publik Desa"
         description="Nikmati udara sejuk perbukitan, jalur jalan santai ramah keluarga, serta galeri kerajinan dan kopi lokal di Desa Purwodadi."

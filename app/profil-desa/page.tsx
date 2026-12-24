@@ -24,7 +24,6 @@ export default function ProfilDesaPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        breadcrumb="Profil Desa"
         badge="Tentang Desa Purwodadi"
         title="Mengenal Sejarah, Visi & Wilayah Kami"
         description="Gambaran menyeluruh mengenai identitas wilayah, arah pembangunan, sebaran dusun, serta fasilitas umum yang melayani seluruh masyarakat Desa Purwodadi."

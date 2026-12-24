@@ -18,7 +18,6 @@ export default function StrukturPemerintahanPage() {
   return (
     <div className="bg-surface">
       <PageHeader
-        breadcrumb="Struktur Pemerintahan"
         badge="Organisasi Desa"
         title="Struktur Pemerintahan Desa Purwodadi"
         description="Susunan pimpinan, sekretariat, kepala seksi, serta mitra pengawasan BPD yang menjalankan roda pelayanan publik secara akuntabel."

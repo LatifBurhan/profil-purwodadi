@@ -1,6 +1,6 @@
 import { Icon, type IconName } from "@/components/Icons";
 
-type VisualVariant = "hero" | "agriculture" | "tourism" | "umkm" | "leader" | "civic";
+type VisualVariant = "agriculture" | "tourism" | "umkm" | "leader" | "civic";
 
 interface CivicVisualProps {
   variant: VisualVariant;
@@ -13,11 +13,6 @@ const VARIANT_META: Record<
   VisualVariant,
   { tag: string; icon: IconName; bgClass: string }
 > = {
-  hero: {
-    tag: "Panorama Desa & Balai Purwodadi",
-    icon: "landmark",
-    bgClass: "from-[#0B5D3B] via-[#0E6E47] to-[#134E3A]",
-  },
   agriculture: {
     tag: "Pertanian Organik 620 Ha",
     icon: "leaf",
@@ -94,51 +89,6 @@ export function CivicVisual({
     );
   }
 
-  // Hero variant with background image
-  if (variant === "hero") {
-    return (
-      <div
-        role="img"
-        aria-label={caption || meta.tag}
-        className={`relative flex w-full flex-col justify-between overflow-hidden rounded-lg ${aspectClassName} ${className}`}
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1593526613712-7b4b9a707330?w=1200&q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        {/* Dark overlay untuk membuat teks terbaca */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60" />
-
-        {/* Top Pill */}
-        <div className="relative z-10 flex items-center justify-between p-4 sm:p-5">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-accent/45 bg-black/30 px-3 py-1 font-label text-label-sm text-gold-soft backdrop-blur-md">
-            <Icon name={meta.icon} size={13} />
-            {caption || meta.tag}
-          </span>
-        </div>
-
-        {/* Bottom Summary Strip */}
-        <div className="relative z-10 mt-auto grid grid-cols-3 gap-2 border-t border-white/20 bg-black/40 p-4 backdrop-blur-md">
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-white">4 Dusun</p>
-            <p className="font-label text-label-md text-mint-soft/90">Wilayah Aktif</p>
-          </div>
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-gold-soft">
-              145+
-            </p>
-            <p className="font-label text-label-md text-mint-soft/90">Unit UMKM</p>
-          </div>
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-white">1 Hari</p>
-            <p className="font-label text-label-md text-mint-soft/90">Estimasi Surat</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div
       role="img"
@@ -153,41 +103,6 @@ export function CivicVisual({
         className="pointer-events-none absolute inset-0 h-full w-full"
         aria-hidden="true"
       >
-        {variant === "hero" && (
-          <>
-            <circle cx="515" cy="95" r="88" fill="rgba(201, 162, 75, 0.16)" />
-            <circle cx="515" cy="95" r="46" fill="rgba(255, 239, 212, 0.14)" />
-            <path
-              d="M0 295 Q160 220 340 275 T640 235 L640 400 L0 400 Z"
-              fill="rgba(230, 244, 236, 0.10)"
-            />
-            <path
-              d="M0 325 Q200 265 400 310 T640 275 L640 400 L0 400 Z"
-              fill="rgba(201, 162, 75, 0.14)"
-            />
-            {/* Modern tropical village hall silhouette */}
-            <g stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" fill="rgba(0,33,17,0.45)">
-              <rect x="208" y="210" width="224" height="82" rx="4" />
-              <path d="M188 210 L320 156 L452 210 Z" fill="rgba(255,255,255,0.14)" />
-              <rect x="240" y="232" width="34" height="60" rx="2" fill="rgba(201,162,75,0.28)" />
-              <rect x="303" y="232" width="34" height="60" rx="2" fill="rgba(255,255,255,0.2)" />
-              <rect x="366" y="232" width="34" height="60" rx="2" fill="rgba(201,162,75,0.28)" />
-            </g>
-            <path
-              d="M0 355 Q180 318 360 348 T640 322"
-              stroke="rgba(255,255,255,0.26)"
-              strokeWidth="1.2"
-              fill="none"
-            />
-            <path
-              d="M0 375 Q220 346 420 368 T640 352"
-              stroke="rgba(201,162,75,0.3)"
-              strokeWidth="1.2"
-              fill="none"
-            />
-          </>
-        )}
-
         {variant === "agriculture" && (
           <>
             <circle cx="110" cy="80" r="64" fill="rgba(201, 162, 75, 0.16)" />
@@ -286,26 +201,6 @@ export function CivicVisual({
           {caption || meta.tag}
         </span>
       </div>
-
-      {/* Bottom Summary Strip on Hero */}
-      {variant === "hero" && (
-        <div className="relative z-10 mt-auto grid grid-cols-3 gap-2 border-t border-white/15 bg-black/25 p-4 backdrop-blur-md">
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-white">4 Dusun</p>
-            <p className="font-label text-label-md text-mint-soft/85">Wilayah Aktif</p>
-          </div>
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-gold-soft">
-              145+
-            </p>
-            <p className="font-label text-label-md text-mint-soft/85">Unit UMKM</p>
-          </div>
-          <div>
-            <p className="font-display text-title-lg tabular-nums text-white">1 Hari</p>
-            <p className="font-label text-label-md text-mint-soft/85">Estimasi Surat</p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
