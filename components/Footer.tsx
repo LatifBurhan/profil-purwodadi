@@ -51,7 +51,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="font-body text-[11px] text-white/70 transition-colors duration-state-change ease-state-change hover:text-gold-soft"
+                      className="inline-block font-body text-[11px] text-white/70 transition-all duration-300 ease-out hover:translate-x-2 hover:text-gold-soft hover:scale-110"
                     >
                       {item.label}
                     </Link>
@@ -68,9 +68,9 @@ export function Footer() {
                   <li key={service.label}>
                     <Link
                       href={service.href}
-                      className="inline-flex items-center gap-1 font-body text-[11px] text-white/70 transition-colors duration-state-change ease-state-change hover:text-gold-soft"
+                      className="inline-flex items-center gap-1 font-body text-[11px] text-white/70 transition-all duration-300 ease-out hover:translate-x-2 hover:text-gold-soft hover:scale-110"
                     >
-                      <Icon name="chevronRight" size={10} className="text-gold-soft" />
+                      <Icon name="chevronRight" size={10} className="text-gold-soft transition-transform duration-300 group-hover:translate-x-1" />
                       <span>{service.label}</span>
                     </Link>
                   </li>
