@@ -156,31 +156,6 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-
-            {/* Additional Info */}
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <div className="rounded-lg border border-outline-variant bg-surface p-4 text-center">
-                <Icon name="mapPin" size={24} className="mx-auto text-primary" />
-                <p className="mt-2 font-title text-title-md text-on-surface">Lokasi Strategis</p>
-                <p className="mt-1 font-body text-body-md text-on-surface-variant">
-                  Dekat jalur utama kecamatan
-                </p>
-              </div>
-              <div className="rounded-lg border border-outline-variant bg-surface p-4 text-center">
-                <Icon name="landmark" size={24} className="mx-auto text-primary" />
-                <p className="mt-2 font-title text-title-md text-on-surface">Balai Desa</p>
-                <p className="mt-1 font-body text-body-md text-on-surface-variant">
-                  Kantor pelayanan publik
-                </p>
-              </div>
-              <div className="rounded-lg border border-outline-variant bg-surface p-4 text-center">
-                <Icon name="navigation" size={24} className="mx-auto text-primary" />
-                <p className="mt-2 font-title text-title-md text-on-surface">Mudah Diakses</p>
-                <p className="mt-1 font-body text-body-md text-on-surface-variant">
-                  Ramah kendaraan & pejalan kaki
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
