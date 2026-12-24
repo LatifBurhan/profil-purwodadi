@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Color Tokens (RGB channels for Tailwind opacity modifiers) — Desa Purwodadi (Modern Green Civic) */
+  --color-primary: 11 93 59;                /* #0B5D3B */
+  --color-on-primary: 255 255 255;          /* #FFFFFF */
+  --color-primary-hover: 0 57 33;           /* #003921 */
+  --color-primary-container: 230 244 236;   /* #E6F4EC */
+  --color-on-primary-container: 0 33 17;    /* #002111 */
+
+  --color-forest-green: 11 93 59;           /* #0B5D3B */
+  --color-mint-soft: 230 244 236;           /* #E6F4EC */
+
+  --color-gold-accent: 201 162 75;          /* #C9A24B */
+  --color-on-gold-accent: 38 26 0;          /* #261A00 */
+  --color-gold-text: 121 89 2;              /* #795902 */
+  --color-gold-soft: 255 239 212;           /* #FFEFD4 */
+
+  --color-surface: 255 255 255;             /* #FFFFFF */
+  --color-surface-subtle: 244 255 248;      /* #F4FFF8 */
+  --color-surface-container-low: 244 255 247; /* #F4FFF7 */
+  --color-surface-container: 230 244 236;   /* #E6F4EC */
+
+  --color-on-surface: 16 30 24;             /* #101E18 */
+  --color-on-surface-variant: 59 74 66;     /* #3B4A42 */
+  --color-outline: 82 98 89;                /* #526259 */
+  --color-outline-variant: 213 231 220;     /* #D5E7DC */
+
+  --color-error: 186 26 26;                 /* #BA1A1A */
+  --color-on-error: 255 255 255;            /* #FFFFFF */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: rgb(var(--color-on-surface));
+    background-color: rgb(var(--color-surface));
+    font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    color: rgb(var(--color-on-surface));
+    background-color: rgb(var(--color-surface));
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  }
+}
+
+/* Subtle Modern Geometric Line Accent (Local Accent — Non-religious) */
+.local-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(11, 93, 59, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 93, 59, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.local-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.local-dots-bg {
+  background-image: radial-gradient(rgba(11, 93, 59, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Container & Component Classes */
+@layer components {
+  .container-desa {
+    @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-label text-label-lg text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-surface px-6 py-3 font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-mint-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold-accent px-6 py-3 font-label text-label-lg text-on-gold-accent shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-mint-soft text-primary transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+  }
+
+  .badge-mint {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-label text-label-sm text-on-primary-container;
+  }
+
+  .badge-gold {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-gold-accent bg-gold-soft px-3 py-1 font-label text-label-sm text-on-gold-accent;
+  }
+
+  .badge-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full bg-primary;
+  }
+
+  .card-elevated {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm;
+  }
+
+  .card-interactive {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary hover:shadow-soft;
+  }
+
+  .card-highlight {
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-mint-soft p-6 transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary hover:shadow-soft;
+  }
+
+  .input-civic {
+    @apply w-full rounded-md border border-outline-variant bg-surface px-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15 transition-colors duration-state-change;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
