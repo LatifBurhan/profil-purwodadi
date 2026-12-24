@@ -51,6 +51,22 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-poppins), "Poppins", system-ui, sans-serif;
   }
+
+  /* Page transition animation */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  main, main > div {
+    animation: slideUpFade 0.6s ease-out;
+  }
 }
 
 /* Subtle Modern Geometric Line Accent (Local Accent — Non-religious) */
@@ -80,27 +96,27 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-label text-label-lg text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 font-label text-label-lg text-on-primary shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:bg-primary-hover hover:shadow-elevated active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-surface px-6 py-3 font-label text-label-lg text-primary transition-colors duration-state-change ease-state-change hover:bg-mint-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-surface px-6 py-3 font-label text-label-lg text-primary transition-all duration-300 ease-out hover:scale-105 hover:bg-mint-soft hover:shadow-sm active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold-accent px-6 py-3 font-label text-label-lg text-on-gold-accent shadow-sm transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-gold-accent px-6 py-3 font-label text-label-lg text-on-gold-accent shadow-sm transition-all duration-300 ease-out hover:scale-105 hover:brightness-110 hover:shadow-elevated active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface;
   }
 
   .btn-icon {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-mint-soft text-primary transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full bg-mint-soft text-primary transition-all duration-300 ease-out hover:scale-110 hover:bg-primary hover:text-on-primary hover:shadow-sm active:scale-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent;
   }
 
   .badge-mint {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-label text-label-sm text-on-primary-container;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-mint-soft px-3 py-1 font-label text-label-sm text-on-primary-container transition-all duration-300 ease-out hover:scale-110 hover:shadow-sm cursor-default;
   }
 
   .badge-gold {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-gold-accent bg-gold-soft px-3 py-1 font-label text-label-sm text-on-gold-accent;
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-gold-accent bg-gold-soft px-3 py-1 font-label text-label-sm text-on-gold-accent transition-all duration-300 ease-out hover:scale-110 hover:shadow-sm cursor-default;
   }
 
   .badge-dot {
@@ -108,15 +124,15 @@
   }
 
   .card-elevated {
-    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm;
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-gold-accent hover:shadow-elevated hover:scale-105;
   }
 
   .card-interactive {
-    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary hover:shadow-soft;
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-2 hover:border-primary hover:shadow-elevated hover:scale-105;
   }
 
   .card-highlight {
-    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-mint-soft p-6 transition-all duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-primary hover:shadow-soft;
+    @apply flex flex-col gap-4 rounded-lg border border-outline-variant bg-mint-soft p-6 transition-all duration-300 ease-out hover:-translate-y-2 hover:border-primary hover:shadow-elevated hover:scale-105;
   }
 
   .input-civic {

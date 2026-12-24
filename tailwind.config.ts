@@ -88,6 +88,21 @@ const config: Config = {
         soft: "0 4px 20px -2px rgba(11, 93, 59, 0.08), 0 2px 6px -1px rgba(16, 30, 24, 0.04)",
         elevated: "0 12px 32px -8px rgba(11, 93, 59, 0.14), 0 4px 12px -4px rgba(16, 30, 24, 0.06)",
       },
+      keyframes: {
+        slideUpFade: {
+          "0%": {
+            opacity: "0",
+            transform: "translateY(30px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "translateY(0)",
+          },
+        },
+      },
+      animation: {
+        slideUpFade: "slideUpFade 0.6s ease-out",
+      },
     },
   },
   plugins: [],

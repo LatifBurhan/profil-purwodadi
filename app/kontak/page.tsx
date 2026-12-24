@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/PageHeader";
 import { Icon } from "@/components/Icons";
 import { VILLAGE_INFO } from "@/lib/navigation";
 
@@ -35,69 +34,44 @@ const CONTACT_CARDS = [
 export default function KontakPage() {
   return (
     <div className="bg-surface">
-      <PageHeader
-        badge="Hubungi Kami"
-        title="Informasi Kontak Kantor Desa"
-        description="Alamat lengkap, jam pelayanan, dan kanal komunikasi resmi untuk menghubungi Pemerintah Desa Purwodadi."
-      />
+      {/* Header Section */}
+      <section className="border-b border-outline-variant bg-surface py-16 sm:py-20 lg:py-24">
+        <div className="container-desa">
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className="font-display text-display-lg-mobile text-on-surface md:text-headline-lg">
+              Informasi Kontak Kantor Desa
+            </h1>
+            <p className="mt-4 font-body text-body-lg text-on-surface-variant">
+              Alamat lengkap, jam pelayanan, dan kanal komunikasi resmi untuk menghubungi Pemerintah Desa Purwodadi
+            </p>
+          </div>
+        </div>
+      </section>
 
+      {/* Contact Information */}
       <section className="border-t border-outline-variant bg-surface py-8 sm:py-10 lg:py-12">
         <div className="container-desa">
-          <div className="mx-auto max-w-4xl">
-            {/* Header */}
-            <div className="mb-8 text-center">
-              <h2 className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-md">
-                Informasi Kantor Desa
-              </h2>
-              <p className="mt-3 font-body text-body-lg text-on-surface-variant">
-                Tim pelayanan kami siap melayani masyarakat pada hari dan jam kerja
-              </p>
-            </div>
-
+          <div className="mx-auto max-w-5xl">
             {/* Contact Cards Grid */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
               {CONTACT_CARDS.map((card) => (
                 <div
                   key={card.label}
-                  className="flex items-start gap-4 rounded-lg border border-outline-variant bg-surface-subtle p-5 shadow-sm"
+                  className="flex items-start gap-6 rounded-xl border border-outline-variant bg-surface-subtle p-8 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-elevated"
                 >
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-mint-soft text-primary">
-                    <Icon name={card.icon} size={20} />
+                  <span className="inline-flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-mint-soft text-primary transition-all duration-300 hover:scale-110 hover:rotate-6">
+                    <Icon name={card.icon} size={28} />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-label text-label-md text-outline">
+                    <p className="font-label text-label-lg font-semibold text-outline">
                       {card.label}
                     </p>
-                    <p className="mt-1 break-words font-title text-title-lg text-on-surface">
+                    <p className="mt-2 break-words font-title text-title-lg text-on-surface leading-relaxed">
                       {card.value}
                     </p>
                   </div>
                 </div>
               ))}
-            </div>
-
-            {/* Location Highlight */}
-            <div className="local-grid-bg mt-8 rounded-xl border border-outline-variant bg-mint-soft/50 p-6 sm:p-8">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-primary text-on-primary">
-                    <Icon name="navigation" size={20} />
-                  </span>
-                  <div>
-                    <p className="font-title text-title-lg text-on-surface">
-                      Titik Lokasi Kantor
-                    </p>
-                    <p className="mt-1 font-label text-label-md tabular-nums text-outline">
-                      {VILLAGE_INFO.coordinates}
-                    </p>
-                  </div>
-                </div>
-                <span className="badge-gold shrink-0">Akses Utama</span>
-              </div>
-              <p className="mt-4 border-t border-outline-variant pt-4 font-body text-body-md text-on-surface-variant">
-                Terletak di jalur utama {VILLAGE_INFO.district}, dilengkapi area
-                parkir roda dua, roda empat, dan akses ramah disabilitas.
-              </p>
             </div>
           </div>
         </div>

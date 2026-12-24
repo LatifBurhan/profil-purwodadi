@@ -68,16 +68,16 @@ export function Navbar() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative whitespace-nowrap rounded-md px-4 py-2.5 font-label text-base font-medium transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent ${
+                  className={`relative whitespace-nowrap rounded-md px-4 py-2.5 font-label text-base font-medium transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent ${
                     active
-                      ? "bg-mint-soft text-primary"
-                      : "text-on-surface-variant hover:bg-surface-subtle hover:text-primary"
+                      ? "bg-mint-soft text-primary scale-105 shadow-sm"
+                      : "text-on-surface-variant hover:bg-surface-subtle hover:text-primary hover:scale-110 hover:-translate-y-0.5 hover:shadow-sm active:scale-95 active:translate-y-0"
                   }`}
                 >
                   {item.label}
                   {active && (
                     <span
-                      className="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-gold-accent"
+                      className="absolute inset-x-4 bottom-1 h-0.5 rounded-full bg-gold-accent animate-pulse"
                       aria-hidden="true"
                     />
                   )}
@@ -88,7 +88,7 @@ export function Navbar() {
 
           {/* Desktop Primary CTA */}
           <div className="hidden shrink-0 items-center lg:flex">
-            <Link href="/kontak" className="btn-primary whitespace-nowrap px-5 py-2.5">
+            <Link href="/kontak" className="btn-primary whitespace-nowrap px-5 py-2.5 transition-all duration-300 hover:scale-110 hover:shadow-elevated active:scale-95">
               <Icon name="fileText" size={16} />
               <span>Hubungi Desa</span>
             </Link>
@@ -101,7 +101,7 @@ export function Navbar() {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
             aria-label={isMobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="btn-icon lg:hidden"
+            className="btn-icon transition-all duration-300 hover:scale-110 hover:rotate-90 active:scale-90 lg:hidden"
           >
             <Icon name={isMobileMenuOpen ? "close" : "menu"} size={20} />
           </button>
@@ -126,16 +126,16 @@ export function Navbar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 rounded-md px-4 py-3.5 font-label text-base font-medium transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent ${
+                  className={`flex items-center gap-3 rounded-md px-4 py-3.5 font-label text-base font-medium transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent ${
                     active
-                      ? "border-l-4 border-gold-accent bg-mint-soft text-primary"
-                      : "text-on-surface-variant hover:bg-surface-subtle hover:text-primary"
+                      ? "border-l-4 border-gold-accent bg-mint-soft text-primary scale-105 shadow-sm"
+                      : "text-on-surface-variant hover:bg-surface-subtle hover:text-primary hover:translate-x-2 active:scale-95"
                   }`}
                 >
                   <Icon
                     name={item.icon}
                     size={20}
-                    className={active ? "text-primary" : "text-outline"}
+                    className={`transition-all duration-300 ${active ? "text-primary scale-110" : "text-outline"}`}
                   />
                   <span>{item.label}</span>
                 </Link>
@@ -146,7 +146,7 @@ export function Navbar() {
               <Link
                 href="/kontak"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="btn-primary w-full"
+                className="btn-primary w-full transition-all duration-300 hover:scale-105 active:scale-95"
               >
                 <Icon name="fileText" size={16} />
                 <span>Hubungi Desa</span>

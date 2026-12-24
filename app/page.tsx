@@ -1,13 +1,31 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CivicVisual } from "@/components/CivicVisual";
 import { Icon } from "@/components/Icons";
 import { VILLAGE_INFO } from "@/lib/navigation";
-import {
-  POTENTIAL_HIGHLIGHTS,
-  TRANSPARENCY_SNAPSHOT,
-} from "@/lib/data";
+import { POTENTIAL_HIGHLIGHTS } from "@/lib/data";
 
 export default function HomePage() {
+  const [displayedText, setDisplayedText] = useState("");
+  const fullText = "Selamat Datang di Desa Purwodadi";
+  const typingSpeed = 100; // milliseconds per character
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const timer = setInterval(() => {
+      if (currentIndex <= fullText.length) {
+        setDisplayedText(fullText.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(timer);
+      }
+    }, typingSpeed);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <div className="bg-surface">
       {/* Hero Section — Modern Green Civic */}
@@ -31,14 +49,11 @@ export default function HomePage() {
                   <Icon name="shieldCheck" size={16} />
                   Portal Resmi Desa
                 </span>
-                <span className="font-label text-label-lg text-white/80">
-                  Diperbarui 15 Desember 2026
-                </span>
               </div>
 
               <h1 className="font-display text-5xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
-                Selamat Datang di{" "}
-                <span className="text-gold-soft">Desa Purwodadi</span>
+                {displayedText}
+                <span className="inline-block w-1 animate-pulse bg-gold-soft ml-1">|</span>
               </h1>
 
               <p className="mx-auto max-w-2xl font-body text-body-lg text-white/90">
@@ -48,13 +63,13 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col items-center justify-center gap-3 pt-4 sm:flex-row">
-                <Link href="/profil-desa" className="btn-gold px-8 py-4 text-lg">
+                <Link href="/profil-desa" className="btn-gold px-8 py-4 text-lg transition-all duration-300 hover:scale-105 hover:shadow-xl active:scale-95">
                   <span>Jelajahi Profil Desa</span>
                   <Icon name="arrowRight" size={20} />
                 </Link>
                 <Link 
                   href="/kontak" 
-                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 bg-white/10 px-8 py-4 font-label text-lg text-white backdrop-blur-md transition-colors duration-state-change hover:bg-white/20"
+                  className="inline-flex items-center justify-center gap-2 rounded-md border border-white/30 bg-white/10 px-8 py-4 font-label text-lg text-white backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-white/50 hover:bg-white/20 hover:shadow-xl active:scale-95"
                 >
                   <Icon name="fileText" size={20} />
                   <span>Hubungi Desa</span>
@@ -155,62 +170,6 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Ringkasan Transparansi Anggaran */}
-      <section className="border-t border-outline-variant bg-surface-subtle py-10 sm:py-12 lg:py-14">
-        <div className="container-desa">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-xl border border-outline-variant bg-surface-subtle p-6 sm:p-10 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
-              <span className="badge-gold">Transparansi 2026</span>
-              <h2 className="font-headline text-headline-lg-mobile text-on-surface md:text-headline-md">
-                Ringkasan Alokasi Pembangunan Desa
-              </h2>
-              <p className="font-body text-body-md text-on-surface-variant">
-                Gambaran umum prioritas anggaran tahun berjalan sebesar{" "}
-                <strong className="font-semibold tabular-nums text-primary">
-                  Rp 2,00 Miliar
-                </strong>{" "}
-                untuk infrastruktur dasar, pelayanan publik, dan penguatan ekonomi
-                warga Desa Purwodadi.
-              </p>
-              <div className="pt-1">
-                <Link href="/profil-desa" className="btn-primary">
-                  <span>Lihat Data Desa</span>
-                  <Icon name="arrowRight" size={16} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="space-y-5 rounded-lg border border-outline-variant bg-surface p-6 shadow-sm lg:col-span-7">
-              {TRANSPARENCY_SNAPSHOT.map((item) => (
-                <div key={item.label} className="space-y-2">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-title text-title-md text-on-surface">
-                      {item.label}
-                    </span>
-                    <div className="flex items-center gap-2 font-label text-label-md tabular-nums">
-                      <span className="text-on-surface-variant">{item.amount}</span>
-                      <span className="font-semibold text-gold-text">
-                        {item.percentage}%
-                      </span>
-                    </div>
-                  </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-mint-soft">
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-primary to-gold-accent"
-                      style={{ width: `${item.percentage}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-              <p className="border-t border-outline-variant pt-4 font-label text-label-md text-outline">
-                Data ringkasan ilustratif · Laporan pertanggungjawaban resmi tersedia di
-                Balai Desa.
-              </p>
             </div>
           </div>
         </div>

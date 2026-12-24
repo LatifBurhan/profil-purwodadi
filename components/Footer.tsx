@@ -13,39 +13,6 @@ const QUICK_SERVICES = [
 export function Footer() {
   return (
     <footer className="border-t border-outline-variant bg-surface-subtle">
-      {/* Dark Forest Green CTA Bar */}
-      <div className="container-desa relative z-10 py-6 sm:py-8">
-        <div className="local-grid-light relative overflow-hidden rounded-lg border border-outline-variant bg-primary px-5 py-5 text-on-primary shadow-elevated sm:px-8 sm:py-6">
-          <div className="relative flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="max-w-xl space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-accent/60 bg-gold-accent/15 px-2.5 py-0.5 font-label text-label-sm text-gold-soft">
-                <Icon name="messageSquare" size={12} />
-                Portal Digital Desa
-              </span>
-              <h2 className="font-headline text-title-lg text-on-primary sm:text-headline-sm">
-                Jelajahi Informasi dan Potensi Desa Purwodadi
-              </h2>
-              <p className="font-body text-body-sm text-mint-soft/90">
-                Temukan profil lengkap desa, potensi wisata, struktur pemerintahan, dan informasi penting lainnya melalui portal resmi {VILLAGE_INFO.name}.
-              </p>
-            </div>
-            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-              <Link href="/profil-desa" className="btn-gold whitespace-nowrap px-4 py-2">
-                <Icon name="info" size={14} />
-                <span>Profil Lengkap</span>
-              </Link>
-              <Link
-                href="/kontak"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-on-primary/30 bg-on-primary/10 px-4 py-2 font-label text-label-md text-on-primary transition-colors duration-state-change ease-state-change hover:bg-on-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-accent"
-              >
-                <Icon name="mail" size={14} />
-                <span>Hubungi Desa</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main Light Footer Surface */}
       <div className="local-grid-bg border-t border-outline-variant bg-primary py-6 sm:py-8">
         <div className="container-desa">
