@@ -5,29 +5,26 @@ import { useEffect, useState } from "react";
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const [displayChildren, setDisplayChildren] = useState(children);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(true);
 
   useEffect(() => {
+    // Trigger animation on pathname change
     setIsAnimating(true);
-    setDisplayChildren(children);
     
+    // Reset animation state after animation completes
     const timer = setTimeout(() => {
       setIsAnimating(false);
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [pathname, children]);
+  }, [pathname]);
 
   return (
     <div
-      className={`transition-all duration-600 ${
-        isAnimating
-          ? "animate-[slideUpFade_0.6s_ease-out]"
-          : ""
-      }`}
+      key={pathname} // Force remount on route change
+      className="animate-slideUpFade"
     >
-      {displayChildren}
+      {children}
     </div>
   );
 }
